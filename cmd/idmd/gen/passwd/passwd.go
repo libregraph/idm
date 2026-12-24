@@ -141,9 +141,10 @@ func passwd(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
-	fmt.Fprintf(os.Stdout, hash)
+	out := cmd.OutOrStdout()
+	fmt.Fprint(out, hash)
 	if !OmitTrailingNewline {
-		fmt.Fprintf(os.Stdout, "\n")
+		fmt.Fprintln(out)
 	}
 	return nil
 }
